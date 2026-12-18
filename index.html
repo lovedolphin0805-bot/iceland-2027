@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027/10 冰島環島 15 天旅伴隨行手冊</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #0f3d5e;
+      --primary-light: #1e6091;
+      --accent: #0284c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --food-bg: #fff7ed;
+      --food-text: #9a3412;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0f3d5e 0%, #165b82 65%, #0d9488 100%);
+      color: #fff;
+      padding: 16px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 12px rgba(15, 61, 94, 0.25);
+    }
+    .topbar-row {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+    .weather-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .weather-pill:hover { background: rgba(255, 255, 255, 0.26); text-decoration: none; }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 14px 20px;
+    }
+
+    /* Desktop Tabs inside top or below header */
+    .desktop-tabs {
+      display: none;
+      max-width: 920px;
+      margin: 10px auto 0;
+      gap: 8px;
+    }
+    @media (min-width: 720px) {
+      body { padding-bottom: 24px; }
+      .desktop-tabs { display: flex; }
+      .bottom-nav { display: none !important; }
+    }
+    .tab-btn {
+      border: none;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    /* Day Strip */
+    .day-strip-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .day-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+      scrollbar-width: none;
+    }
+    .day-strip::-webkit-scrollbar { display: none; }
+    .day-chip {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 11px;
+      min-width: 72px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .day-chip .d-num { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+    .day-chip .d-date { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+    .day-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.25);
+    }
+    .day-chip.active .d-num, .day-chip.active .d-date { color: #fff; }
+    .day-chip.has-warn { border-color: #f59e0b; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .day-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--primary);
+    }
+    .nav-arrows {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .meta-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
+    .meta-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .meta-val { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+    .alert-box {
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      border-left: 4px solid;
+    }
+    .alert-warn { background: var(--warn-bg); color: var(--warn-text); border-color: #d97706; }
+    .alert-danger { background: var(--danger-bg); color: var(--danger-text); border-color: #dc2626; }
+    .alert-info { background: #e0f2fe; color: #075985; border-color: #0284c7; }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* List items with Map button */
+    .spot-list { display: flex; flex-direction: column; gap: 9px; }
+    .spot-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 11px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .spot-name { font-weight: 700; font-size: 0.92rem; color: var(--text); }
+    .spot-note { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .spot-actions { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; align-items: flex-end; }
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: var(--primary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .map-btn:hover { background: #e0f2fe; border-color: #38bdf8; text-decoration: none; }
+    .ext-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f97316;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ext-btn:hover { background: #ea580c; text-decoration: none; }
+
+    /* Status Badges */
+    .status-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .st-locked { background: var(--ok-bg); color: var(--ok-text); }
+    .st-pending { background: var(--warn-bg); color: var(--warn-text); }
+    .st-food { background: var(--food-bg); color: var(--food-text); }
+
+    /* Lodging & Tables */
+    .lodging-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: var(--surface);
+      margin-bottom: 10px;
+    }
+    .lodging-card.locked { border-left: 5px solid #16a34a; }
+    .lodging-card.warn { border-left: 5px solid #d97706; }
+    .lodging-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .price-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.83rem;
+      margin: 6px 0;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--primary); }
+    .check-item.done span { text-decoration: line-through; color: #94a3b8; }
+
+    /* Card Split Grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .split-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .split-role { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .split-who { font-size: 1.05rem; font-weight: 800; color: var(--primary); margin: 2px 0; }
+    .split-desc { font-size: 0.76rem; color: var(--muted); }
+
+    /* Bottom Mobile Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+    .bnav-btn {
+      flex: 1;
+      border: none;
+      background: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px;
+      cursor: pointer;
+    }
+    .bnav-btn.active { color: var(--primary); font-weight: 800; }
+    .bnav-ico { font-size: 1.15rem; }
+
+    .hidden { display: none !important; }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <h1>🇮🇸 2027/10 冰島逆時針環島 15 天</h1>
+      <p>10/1–10/16 ｜ 7 人自駕（6大1小 · 9人座）｜ 慢台灣 8 小時</p>
+    </div>
+    <a class="weather-pill" href="https://en.vedur.is/" target="_blank" rel="noopener">🌦️ 天氣 vedur</a>
+  </div>
+  <div class="desktop-tabs">
+    <button class="tab-btn active" data-tab="itinerary">📅 每日行程</button>
+    <button class="tab-btn" data-tab="lodging">🏨 住宿比較</button>
+    <button class="tab-btn" data-tab="cards">💳 刷卡分工</button>
+    <button class="tab-btn" data-tab="safety">🧳 必帶與安全</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: ITINERARY -->
+  <section id="tab-itinerary">
+    <div class="day-strip-wrap">
+      <div class="day-strip" id="dayStrip"></div>
+    </div>
+    <div id="dayContent"></div>
+  </section>
+
+  <!-- TAB 2: LODGING -->
+  <section id="tab-lodging" class="hidden">
+    <div class="card">
+      <h2 class="sec-title">🏨 13 晚冰島住宿總覽與比較（7 人計價）</h2>
+      <p style="margin:0 0 10px;font-size:0.82rem;color:var(--muted);">
+        已鎖定定案：<b>10/11 Stóra-Ásgeirsá</b> 與 <b>10/14 Aurora Hotel</b>。所有未定案房價依原表數字以 <b>7 人（6大1小）</b>換算，實際稅費、房況與 7 歲兒童規定皆<b>待官方網站／房東複核</b>。
+      </p>
+      <div class="filter-row">
+        <button class="filter-pill active" data-lfilter="all">全部房源</button>
+        <button class="filter-pill" data-lfilter="pending">僅看未定案</button>
+        <button class="filter-pill" data-lfilter="locked">已定案</button>
+      </div>
+      <div id="lodgingList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CARDS & COSTS -->
+  <section id="tab-cards" class="hidden">
+    <div class="card">
+      <h2 class="sec-title">💳 刷卡分工速查表</h2>
+      <p style="margin:0 0 10px;font-size:0.82rem;color:var(--muted);">一至二人負責刷一個類別，請記得開通「海外預借現金密碼」PIN 碼（無人加油機與部分自助付款必備）。</p>
+      <div class="split-grid">
+        <div class="split-box">
+          <div class="split-role">🅿️ 停車 / 過路費</div>
+          <div class="split-who">北極</div>
+          <div class="split-desc">景點/市區停車、Parka App、10/9 隧道</div>
+        </div>
+        <div class="split-box">
+          <div class="split-role">⛽ 油資</div>
+          <div class="split-who">烏龜</div>
+          <div class="split-desc">優先安排 Costco 加油、還車前加滿</div>
+        </div>
+        <div class="split-box">
+          <div class="split-role">🍽️ 伙食</div>
+          <div class="split-who">子瑄</div>
+          <div class="split-desc">超市採買食材與外食餐廳公費</div>
+        </div>
+        <div class="split-box">
+          <div class="split-role">🚐 租車</div>
+          <div class="split-who">培威</div>
+          <div class="split-desc">9 人座租車、保險與兒童座椅</div>
+        </div>
+        <div class="split-box">
+          <div class="split-role">🏠 住宿</div>
+          <div class="split-who">呱、琪庭、培威</div>
+          <div class="split-desc">13 晚住宿分擔下訂與帳單登錄</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec-title">🔗 現地行車／繳費必備工具</h2>
+      <div class="spot-list">
+        <div class="spot-item">
+          <div>
+            <div class="spot-name">Vaðlaheiðargöng 隧道繳費（veggjald.is）</div>
+            <div class="spot-note">10/9 過隧道前後 24 小時內上網登記車牌刷卡（約 1,650–2,000 ISK，費率待官網複核），逾期會被租車公司收高額行政手續費。</div>
+          </div>
+          <div class="spot-actions"><a class="map-btn" href="https://www.veggjald.is/en" target="_blank" rel="noopener">開啟網站</a></div>
+        </div>
+        <div class="spot-item">
+          <div>
+            <div class="spot-name">Parka App 停車繳費</div>
+            <div class="spot-note">國家公園、瀑布停車場、市區停車及隧道皆可綁卡繳費；傑古沙龍冰河湖當日繳費後，對面鑽石沙灘同車牌免費停。</div>
+          </div>
+          <div class="spot-actions"><a class="map-btn" href="https://parka.is/" target="_blank" rel="noopener">官網下載</a></div>
+        </div>
+        <div class="spot-item">
+          <div>
+            <div class="spot-name">Costco 加油站（Garðabær）</div>
+            <div class="spot-note">全冰島加油最便宜，需攜帶會員卡；週日/平日營業時間與打烊時間（原註 18:00 打烊）待官方網站複核。</div>
+          </div>
+          <div class="spot-actions"><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Costco+Wholesale+Iceland+Gardabaer" target="_blank" rel="noopener">📍 導航</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SAFETY & PACKING -->
+  <section id="tab-safety" class="hidden">
+    <div class="card">
+      <h2 class="sec-title">⚠️ 冰島 10 月自駕鐵則（全員必讀）</h2>
+      <div class="alert-box alert-danger">
+        <b>1. 開車門請用「兩手」緊握開門！</b> 冰島強風極易瞬間吹折車門（保險通常不賠風吹毀損）。
+      </div>
+      <div class="alert-box alert-warn">
+        <b>2. 每 2–3 小時檢查一次天氣與路況！</b><br>
+        即時查詢 <a href="https://en.vedur.is/" target="_blank" rel="noopener">vedur.is 天氣風速</a> 與 <a href="https://umferdin.is/en" target="_blank" rel="noopener">umferdin.is 即時路況</a>，遇黃/橙色風暴或山口積雪立即啟動備案。
+      </div>
+      <div class="alert-box alert-info">
+        <b>3. 有廁所就去上！</b> 冰島郊區點與點之間拉車長，看到遊客中心、加油站或餐廳有廁所務必先上。
+      </div>
+      <div class="alert-box alert-info">
+        <b>4. 7 歲兒童特別留意：</b> 取車時確認符合冰島法規之兒童安全座椅／增高墊；Reynisfjara 黑沙灘嚴守紅黃綠燈防瘋狗浪；賞鯨與騎馬需依官網/民宿年齡尺寸規範。
+      </div>
+      <div class="spot-list" style="margin-top:10px;">
+        <div class="spot-item">
+          <div>
+            <div class="spot-name">緊急救援專線：112</div>
+            <div class="spot-note">警察／救護車／消防統一號碼；出發前建議下載 112 Iceland App 與瀏覽 safetravel.is。</div>
+          </div>
+          <div class="spot-actions"><a class="map-btn" href="https://safetravel.is/" target="_blank" rel="noopener">safetravel</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec-title">🧳 必帶物品互動清單（勾選自動儲存於本機）</h2>
+      <div id="packingList"></div>
+      <button id="resetPackBtn" style="margin-top:10px;border:1px solid var(--border);background:var(--surface-soft);padding:6px 12px;border-radius:8px;font-size:0.78rem;cursor:pointer;color:var(--muted);">重設全部勾選</button>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Navigation for Mobile -->
+<nav class="bottom-nav">
+  <button class="bnav-btn active" data-tab="itinerary"><span class="bnav-ico">📅</span>每日行程</button>
+  <button class="bnav-btn" data-tab="lodging"><span class="bnav-ico">🏨</span>住宿比較</button>
+  <button class="bnav-btn" data-tab="cards"><span class="bnav-ico">💳</span>刷卡分工</button>
+  <button class="bnav-btn" data-tab="safety"><span class="bnav-ico">🧳</span>必帶安全</button>
+</nav>
+
+<script>
+const gmap = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+
+const DAYS = [
+  {
+    day: 1, date: "10/1", wk: "五", region: "桃園 → 杜拜",
+    title: "啟程飛往冰島（經杜拜轉機）",
+    depart: "23:50 桃園機場(T2)起飛（建議 20:50 報到）",
+    drive: "機上飛行（桃園 T2 23:50 → 杜拜 T3 04:35+1）",
+    lodging: { name: "夜宿機上（第 1 夜）", status: "flight", note: "台灣比冰島快 8 小時，機上調整作息。", mapQ: "Taoyuan International Airport Terminal 2" },
+    warnLevel: "info",
+    warnText: "出發前再次檢查：護照、國際駕照、台灣 Costco 會員卡、海外預借現金 PIN 碼、泳衣、轉接頭、延長線、保溫袋。",
+    spots: [
+      { name: "桃園國際機場 第二航廈 (T2)", note: "23:50 起飛前往杜拜(T3)，7 人大件行李預留足夠託運時間。", mapQ: "Taiwan Taoyuan International Airport Terminal 2" }
+    ],
+    foods: [{ name: "機上餐食", note: "出發前可先於機場用餐" }]
+  },
+  {
+    day: 2, date: "10/2", wk: "六", region: "杜拜 → 倫敦 → 冰島",
+    title: "轉機兩次抵達冰島＋取 9 人座車",
+    depart: "08:00 杜拜(T3)起飛 → 18:00 抵達冰島 KEF",
+    drive: "KEF 機場 → 機場附近住宿（約 10–15 km / 15–20 分鐘）",
+    lodging: { name: "Garður Apartments 或 Airbnb Sunna Dís 房源", status: "pending", note: "18:00 抵冰島取車後已天黑，建議直接進房休息。", mapQ: "Gardur Iceland" },
+    warnLevel: "warn",
+    warnText: "取 9 人座車時務必檢查：1) 7 人＋7 件大行李箱空間是否足夠；2) 7 歲兒童安全座椅/增高墊；3) 全車外觀拍照錄影；4) 確認還車時間與保險條款。",
+    spots: [
+      { name: "杜拜轉機 (3h25m) → 倫敦(N)轉機 (3h05m)", note: "杜拜(T3) 08:00-12:35 倫敦(N)；倫敦(N) 15:40-18:00 冰島。", mapQ: "Keflavik International Airport" },
+      { name: "KEF 機場取 9 人座租車", note: "確認全險、冬季輪胎（10月通常備妥或視規定）與第二駕駛人登記。", mapQ: "Keflavik Airport Car Rental" }
+    ],
+    foods: [{ name: "機場簡餐 / 機上餐", note: "可視抵達時間準備小點心給小孩" }]
+  },
+  {
+    day: 3, date: "10/3", wk: "日", region: "藍湖 → Costco → 雷克亞維克",
+    title: "藍湖早場溫泉＋Costco 搶 18:00 前採買",
+    depart: "建議 08:30 出發（務必搶 09:00–10:00 藍湖早場）",
+    drive: "約 75 km / 約 1 小時 15 分（機場周邊→藍湖→Costco→市區）",
+    lodging: { name: "Airbnb Arnar Gunnar 房源（雷克亞維克，連住 2 晚）", status: "pending", note: "10/3(日) 入住 ～ 10/5(二) 退房；確認 9 人座停車位。", mapQ: "Reykjavik City Center" },
+    warnLevel: "danger",
+    warnText: "⚠️ 時間極度緊迫！原註 Costco 18:00 打烊（週日實際營業時間待官方網站複核）。藍湖泡湯＋洗吹至少 3–3.5 小時，建議 13:30 前離開藍湖先去 Costco 加油採買，再逛 IKEA！每 2–3 小時查一次天氣與路況。",
+    spots: [
+      { name: "藍湖溫泉 Blue Lagoon（需預約）", note: "門票與場次待官方網站複核；帶毛巾、泳衣與保濕品。", mapQ: "Blue Lagoon Iceland" },
+      { name: "Costco 冰島店（加油＋採買）", note: "全冰島加油最便宜！採買飲水與環島食材（使用保溫袋），18:00 打烊（待官網複核）。", mapQ: "Costco Wholesale Garðabær" },
+      { name: "IKEA 冰島店", note: "位於 Costco 對面，可順道逛逛或吃平價熱食。", mapQ: "IKEA Iceland Garðabær" }
+    ],
+    foods: [
+      { name: "Bæjarins Beztu Pylsur（羊肉熱狗）", note: "市區必吃（原表市區 6 家美食可於 10/3、10/4、10/12、10/13 分攤，營業時間待官網複核）", mapQ: "Bæjarins Beztu Pylsur Reykjavik" },
+      { name: "Seabaron（Sægreifinn 龍蝦湯）", note: "舊港邊名店", mapQ: "Seabaron Reykjavik" },
+      { name: "Brauð & Co（肉桂捲）", note: "市區超人氣烘焙", mapQ: "Brauð & Co Reykjavik" },
+      { name: "Plantan Kaffihús（咖啡廳 IG）", note: "待官方網站複核營業時間", mapQ: "Plantan Kaffihús Reykjavik" },
+      { name: "Víkinga Pylsur（手撕豬熱狗 IG）", note: "市區特色熱狗", mapQ: "Víkinga Pylsur Reykjavik" },
+      { name: "Svarta Kaffið（麵包碗湯 IG）", note: "濃湯配麵包碗", mapQ: "Svarta Kaffið Reykjavik" }
+    ]
+  },
+  {
+    day: 4, date: "10/4", wk: "一", region: "雷克亞維克市區",
+    title: "雷克亞維克市區散步與美食探索",
+    depart: "09:00–09:30 從容出發",
+    drive: "市區短程移動約 10 km 內（集中停車後步行為主）",
+    lodging: { name: "Airbnb Arnar Gunnar 房源（續住第 2 晚）", status: "pending", note: "翌日上午須退房往黃金圈，晚上可先打包。", mapQ: "Reykjavik City Center" },
+    warnLevel: "info",
+    warnText: "注意市區停車分區 P1–P4 收費（可用 Parka App）；博物館與教堂登頂門票及週一營業時間待官方網站複核。每 2–3 小時檢查天氣路況。",
+    spots: [
+      { name: "陰莖博物館 The Icelandic Phallological Museum", note: "沿路逛街散步走去教堂（門票與兒童入場細節待官網複核）。", mapQ: "The Icelandic Phallological Museum Reykjavik" },
+      { name: "Sun Voyager Reykjavík（維京船骨架）", note: "海濱經典地標拍照。", mapQ: "Sun Voyager Reykjavik" },
+      { name: "彩虹街 Skólavörðustígur ＆ 市區逛街", note: "沿街採買與紀念品小店。", mapQ: "Skólavörðustígur Rainbow Street Reykjavik" },
+      { name: "哈爾格林姆教堂 Hallgrímskirkja", note: "市中心地標（登頂電梯開放時間待官方網站複核）。", mapQ: "Hallgrímskirkja Reykjavik" },
+      { name: "小豬超市 Bónus", note: "補充隔日黃金圈與自煮食材。", mapQ: "Bónus Reykjavik" }
+    ],
+    foods: [
+      { name: "Íslenski Barinn - The Icelandic Bar（IG）", note: "鯨、鹿、鯊魚各種肉肉餐廳（原表「slenski Barinn」已校正拼字；營業時間待官網複核）", mapQ: "Íslenski Barinn Reykjavik" },
+      { name: "搭配 10/3 未吃完的市區清單＋民宿自煮", note: "每日至少一餐外食，其餘自煮省旅費" }
+    ]
+  },
+  {
+    day: 5, date: "10/5", wk: "二", region: "黃金圈 Golden Circle",
+    title: "辛格韋德利＋秘境瀑布＋間歇泉＋黃金瀑布",
+    depart: "建議 08:30 準時出發",
+    drive: "約 160–185 km / 純車程約 2.5–3 小時",
+    lodging: { name: "Loa's Nest（黃金圈附近）", status: "pending", note: "1 間三人房 + 2 間雙人房（總價 19,087）；請向房東確認是否有廚房與 7 歲兒童規定。", mapQ: "Loa's Nest Iceland" },
+    warnLevel: "warn",
+    warnText: "⚠️ 景點較密！辛格韋德利帶 7 歲小孩走完整圈約需 2–2.5 小時；Brúarfoss 請導航新收費停車場（來回 15–20 分鐘）。Brú horsefarm (Hestastopp) 建議僅短暫餵馬 15 分鐘，正式騎馬已排在 10/11 以免重複且超時。",
+    spots: [
+      { name: "辛格韋德利國家公園 Þingvellir", note: "含阿爾曼納峽谷觀景台、辛格韋德利教堂、法律石、Drekkingarhylur、Öxarárfoss 瀑布、Langistígur 峽谷（歐亞板塊交界）。", mapQ: "Þingvellir National Park" },
+      { name: "藍色秘境瀑布 Brúarfoss", note: "導航「Brúarfoss Parking」新停車場可大幅縮短步行時間。", mapQ: "Brúarfoss Waterfall Parking" },
+      { name: "史托克間歇噴泉 Strokkur", note: "約 5–10 分鐘噴發一次；服務中心有賣吃的。", mapQ: "Geysir Geothermal Area Iceland" },
+      { name: "Brú horsefarm Brúarhestar - Hestastopp", note: "路邊可愛馬場短暫互動（若時間不夠可略過）。", mapQ: "Brúarhestar Horse Rental Iceland" },
+      { name: "三大瀑布：黃金瀑布 Gullfoss", note: "氣勢磅礴！服務中心必吃羊肉湯，亦有賣三明治蛋糕優格。", mapQ: "Gullfoss Waterfall" }
+    ],
+    foods: [
+      { name: "Geysir Centre（間歇泉遊客中心）", note: "原表附註：服務中心有賣吃的（營業時間待官網複核）", mapQ: "Geysir Center Iceland" },
+      { name: "Gullfoss 遊客中心餐廳", note: "原表附註：必吃羊肉湯、三明治蛋糕優格", mapQ: "Gullfoss Visitor Centre" }
+    ]
+  },
+  {
+    day: 6, date: "10/6", wk: "三", region: "南岸西段 → Vik",
+    title: "三大瀑布雙瀑＋黑沙灘＋Vik 小鎮採買",
+    depart: "建議 08:00 出發（17:30 前抵 Vik 採買）",
+    drive: "約 165–190 km / 純車程約 2.5–3 小時",
+    lodging: { name: "Guesthouse Carina 卡瑞納旅館（Vik）", status: "pending", note: "1 三人房＋1 四人房；注意原表連結日期為 2027/04，10/6 實價與廚房待複核！", mapQ: "Guesthouse Carina Vik" },
+    warnLevel: "danger",
+    warnText: "⚠️ 海浪安全警訊：Reynisfjara 黑沙灘 10 月瘋狗浪極危險，嚴守現場紅黃綠燈並牽緊 7 歲小孩，絕不可背對海浪！Vik 超市與 Icewear 營業時間待官方網站複核，建議 17:30 前抵達。",
+    spots: [
+      { name: "Seljalandsfoss 塞里雅蘭瀑布", note: "可走進水簾後（10 月濕滑注意防滑與防水衣）。", mapQ: "Seljalandsfoss Waterfall" },
+      { name: "DC-3 Airplane Wreck in Eyvindarholt（飛機殘骸）", note: "位於塞里雅蘭與彩虹瀑布之間，距停車場步行僅約 200 公尺（輕鬆好走，非 4km 遠的 Sólheimasandur；停車規定待官網複核）。", mapQ: "DC-3 Airplane Wreck in Eyvindarholt Iceland" },
+      { name: "三大瀑布：Skógafoss 彩虹瀑布", note: "壯觀高瀑，旁邊有階梯可登頂觀景。", mapQ: "Skógafoss Waterfall" },
+      { name: "Reynisfjara 黑沙灘（玄武岩）", note: "看柱狀玄武岩，保持安全距離遠離海浪。", mapQ: "Reynisfjara Black Sand Beach" },
+      { name: "Vik 小鎮：Icewear ＆ 小豬超市", note: "採買食材與逛羊毛品牌（營業時間待官方網站複核）。", mapQ: "Vik i Myrdal Iceland" }
+    ],
+    foods: [
+      { name: "Smiðjan Brugghús（Vik 人氣漢堡精釀）", note: "營業時間待官方網站複核；另可搭配超市採買自煮", mapQ: "Smiðjan Brugghús Vik" }
+    ]
+  },
+  {
+    day: 7, date: "10/7", wk: "四", region: "南岸東段 → 東部峽灣",
+    title: "冰河湖＋鑽石沙灘＋長途拉車至東部",
+    depart: "建議 07:30 準時出發（全趟車程最長日）",
+    drive: "約 460–490 km / 純車程 6.5–7.5 小時（住白日夢小鎮再加 ~27 km 山路）",
+    lodging: { name: "Egilsstaðir 周邊（優先建議）或白日夢小鎮", status: "pending", note: "候選：Hotel 1001 Nott / Studlagil / Bankinn / Snæfell（若住白日夢需夜間開 93 山路，建議優先 Egilsstaðir）。", mapQ: "Egilsstaðir Iceland" },
+    warnLevel: "danger",
+    warnText: "⚠️ 全趟最高拉車風險！總耗時含休息用餐易達 10–11 小時，10 月約 18:15 日落。建議 07:30 出發、羽毛河峽谷列彈性點；每 2–3 小時看 umferdin.is 確認東部峽灣風速與山路積雪！",
+    spots: [
+      { name: "Fjaðrárgljúfur 羽毛河峽谷（彈性點）", note: "若前段延誤或天候差可彈性調整停留時間。", mapQ: "Fjaðrárgljúfur Canyon" },
+      { name: "傑古沙龍冰河湖 Jökulsárlón", note: "原表附註：只要繳納冰河湖停車費，當日同車牌可免費停對面鑽石沙灘（系統辨識）。", mapQ: "Jökulsárlón Glacier Lagoon" },
+      { name: "Diamond Beach 鑽石沙灘", note: "與冰河湖僅隔一條橋，注意海浪與兒童安全。", mapQ: "Diamond Beach Iceland" },
+      { name: "Eggin í Gleðivík（蛋雕休息點）", note: "位於 Djúpivogur 港邊的小景點，適合下車伸展。", mapQ: "Eggin í Gleðivík Djúpivogur" },
+      { name: "小豬超市（Egilsstaðir 採買）", note: "注意傍晚打烊時間（待官方網站複核）。", mapQ: "Bónus Egilsstaðir" }
+    ],
+    foods: [
+      { name: "Pakkhús Restaurant（Höfn 龍蝦名店）", note: "10 月淡季營業時間待官網複核", mapQ: "Pakkhús Restaurant Höfn" },
+      { name: "Djúpivogur Food Wagon 餐車", note: "必點：招牌煙燻鮭魚捲、熱狗、在地大黃（Rhubarb）冰淇淋（10 月營業與否待官網複核）", mapQ: "Matarvagninn á Djúpavogi" },
+      { name: "Askur Pizzeria（IG）", note: "位於 Egilsstaðir（待官網複核）", mapQ: "Askur Pizzeria Egilsstaðir" }
+    ]
+  },
+  {
+    day: 8, date: "10/8", wk: "五", region: "白日夢小鎮 → 米湖圈",
+    title: "白日夢小鎮＋黛提瀑布＋地熱谷＋米湖溫泉",
+    depart: "建議 08:30 出發",
+    drive: "約 210–250 km / 純車程約 3–3.5 小時",
+    lodging: { name: "Airbnb Olga Marta 房源（4臥）或 Vallakot Farm", status: "pending", note: "注意 Vallakot 原連結為 1 月 2 人價，需重查；另 Vogafjós 亦有住宿選項。", mapQ: "Lake Mývatn Iceland" },
+    warnLevel: "warn",
+    warnText: "⚠️ 前往 Dettifoss 黛提瀑布「務必走 862 號西岸柏油路」，避開 10 月可能因雪封閉的 864 東岸碎石路！翻越 93 號山路往白日夢小鎮前先查 umferdin.is 路況。",
+    spots: [
+      { name: "Gufu waterfall（白日夢冒險王瀑布）", note: "位於 93 號公路往 Seyðisfjörður 下坡旁。", mapQ: "Gufufoss Seyðisfjörður" },
+      { name: "Rainbow Walk ＋ 藍色教堂", note: "Seyðisfjörður 小鎮必拍打卡點。", mapQ: "Seyðisfjörður Church Iceland" },
+      { name: "Dettifoss 黛提瀑布（862 西岸）", note: "歐洲水量最大瀑布，步道秋季可能結冰濕滑。", mapQ: "Dettifoss West Side Parking" },
+      { name: "Hverir 地熱谷", note: "泥漿噴氣孔與硫磺地形，牽緊小孩勿踏出木棧/安全線。", mapQ: "Hverir Geothermal Area" },
+      { name: "米湖溫泉 Mývatn Nature Baths", note: "夜間泡湯賞星或看極光機會（門票營業時間待官網複核）。", mapQ: "Mývatn Nature Baths" }
+    ],
+    foods: [
+      { name: "Aldan Restaurant（白日夢小鎮）", note: "待官網複核營業時間", mapQ: "Aldan Restaurant Seyðisfjörður" },
+      { name: "Vogafjós Farm Resort（牛羊魚 IG）", note: "可看牛隻與品嘗現烤黑麥麵包，亦有住宿", mapQ: "Vogafjós Farm Resort" },
+      { name: "Fish and Chips Lake Mývatn（炸物 IG）", note: "待官網複核", mapQ: "Fish and Chips Lake Myvatn" },
+      { name: "Daddi's Pizza Mývatn（IG）", note: "待官網複核", mapQ: "Daddi's Pizza Mývatn" }
+    ]
+  },
+  {
+    day: 9, date: "10/9", wk: "六", region: "米湖 → 胡薩維克 → 阿克雷里",
+    title: "胡薩維克賞鯨＋眾神瀑布＋阿克雷里",
+    depart: "建議 08:30 出發（依賞鯨船班次調整）",
+    drive: "約 145 km / 純車程約 2 小時",
+    lodging: { name: "Akureyri 市區 Airbnb（連住 2 晚）", status: "pending", note: "10/9(六) 入住 ～ 10/11(一) 退房；確認二樓房源有無電梯與停車位。", mapQ: "Akureyri City Center" },
+    warnLevel: "warn",
+    warnText: "1) 10 月賞鯨海風冷且易暈船，備妥暈船藥並向官網複核「7 歲兒童保暖服尺寸與規定」。2) Vaðlaheiðargöng 隧道（7.5km）通過前後 24h 內須至 veggjald.is 或 Parka 繳費（約 1,650–2,000 ISK）；天候佳無積雪可改走 84/83 舊山路免收費。",
+    spots: [
+      { name: "胡薩維克傳統賞鯨（Klook）", note: "請先鎖定船班時段再排前後行程。", mapQ: "Húsavík Whale Watching", extUrl: "https://www.klook.com/zh-TW/activity/102854-whale-watching-expereince-husavik/", extLabel: "Klook 連結" },
+      { name: "三大瀑布：Goðafoss 眾神瀑布", note: "東西兩側皆有停車場與觀景步道。", mapQ: "Goðafoss Waterfall" },
+      { name: "Akureyri 愛心紅綠燈 ＆ Akureyrarkirkja 教堂", note: "原表附註：Akureyri 平日 10:00–16:00 收停車費，16:00 後與週末（六日全天）通常免費（依現場牌示為準）。", mapQ: "Akureyrarkirkja" }
+    ],
+    foods: [
+      { name: "Akureyri - Brynja NO1 冰淇淋", note: "冰島北部超人氣老字號冰淇淋", mapQ: "Brynja Ice Cream Akureyri" },
+      { name: "Kaffi Ilmur（吃到飽 IG）", note: "可彈性安排於 10/9 或 10/10（營業時間待官網複核）", mapQ: "Kaffi Ilmur Akureyri" }
+    ]
+  },
+  {
+    day: 10, date: "10/10", wk: "日", region: "Akureyri 阿克雷里",
+    title: "北方之都休整採買＆洗衣日",
+    depart: "09:30 輕鬆出發",
+    drive: "市區短程移動約 15 km 內",
+    lodging: { name: "Akureyri 市區 Airbnb（續住第 2 晚）", status: "pending", note: "今日可洗烘衣物並採買明日 10/11 車上簡餐。", mapQ: "Akureyri City Center" },
+    warnLevel: "info",
+    warnText: "10/10 為週日，Akureyri 小豬超市與餐廳營業時間可能較短（待官方網站複核）。務必購足 10/11 沿途車上食物與晚餐食材！",
+    spots: [
+      { name: "HOF 會議中心（紀念品）", note: "港口邊特色建築與紀念品店。", mapQ: "Hof Cultural and Conference Center Akureyri" },
+      { name: "小豬超市 Bónus（採買食材）", note: "補齊 10/11 騎馬民宿自煮食材與車上水果/麵包/飲料。", mapQ: "Bónus Akureyri" }
+    ],
+    foods: [
+      { name: "Brynja 冰淇淋 / Kaffi Ilmur 吃到飽", note: "週日營業時間待官方網站複核；晚餐民宿自煮" }
+    ]
+  },
+  {
+    day: 11, date: "10/11", wk: "一", region: "阿克雷里 → 犀牛石 → 西北農場",
+    title: "Hvítserkur 犀牛石＋騎馬民宿體驗【已定案】",
+    depart: "建議 08:30 出發",
+    drive: "約 220–240 km / 純車程約 3.5 小時（含 711 號碎石路）",
+    lodging: { name: "Stóra-Ásgeirsá 民宿【已定案】", status: "locked", note: "含騎馬體驗！1 間兩臥室公寓 + 1 間雙人房（原表 14,948 TWD）；需確認騎馬時段與 7 歲兒童規範。", mapQ: "Stóra-Ásgeirsá Iceland" },
+    warnLevel: "info",
+    warnText: "前往犀牛石需行駛 711 號碎石路，9 人座車速放慢注意坑洞；下沙灘坡道較陡，帶 7 歲小孩可視天氣從上方觀景台欣賞。今日餐廳極少，依原表備註「買東西車上吃」。",
+    spots: [
+      { name: "Hvítserkur 犀牛石", note: "奇特海蝕柱（退潮時可看底部）。", mapQ: "Hvítserkur Iceland" },
+      { name: "Stóra-Ásgeirsá 騎馬體驗", note: "已定案民宿活動，行前與民宿確認下午/隔早場次及兒童安全規定。", mapQ: "Stóra-Ásgeirsá" }
+    ],
+    foods: [{ name: "買東西車上吃 ＋ 民宿自煮/依民宿提供", note: "沿途補給站少，前一天在 Akureyri 務必買齊" }]
+  },
+  {
+    day: 12, date: "10/12", wk: "二", region: "斯奈山半島 → 雷克亞維克",
+    title: "斯奈山半島逆時針巡禮（教堂山/紅教堂/黑教堂/海豹）",
+    depart: "建議 08:00 準時出發",
+    drive: "約 360–400 km / 純車程約 5–5.5 小時",
+    lodging: { name: "雷克亞維克市區 Airbnb（四房兩衛，連住 2 晚）", status: "pending", note: "10/12(二) 入住 ～ 10/14(四) 退房（也可參 10/3 房源）。", mapQ: "Reykjavik City Center" },
+    warnLevel: "warn",
+    warnText: "⚠️ 雙重注意：1) Ytri Tunga 海豹沙灘「退潮才能看」，出團前必查 2027/10/12 潮汐時間！2) 今日拉車較長，請於 16:30 前結束半島行程，天黑前返回 1 號公路進市區。",
+    spots: [
+      { name: "教堂山 Kirkjufell ＆ 瀑布", note: "斯奈山最經典地標。", mapQ: "Kirkjufell Mountain Iceland" },
+      { name: "Ingjaldshóll Church（紅色教堂）", note: "視野開闊的純樸紅頂教堂。", mapQ: "Ingjaldshólskirkja" },
+      { name: "黑教堂 Búðakirkja", note: "荒原與火山岩間的黑色木造教堂。", mapQ: "Búðakirkja Black Church" },
+      { name: "Ytri Tunga 海豹沙灘", note: "退潮時岩石上常見海豹曬太陽，留意岩石濕滑。", mapQ: "Ytri Tunga Beach Iceland" }
+    ],
+    foods: [
+      { name: "Harbour Café（Rif，鯊魚肉 IG）", note: "10 月淡季營業時間待官方網站複核", mapQ: "Harbour Cafe Rif Iceland" },
+      { name: "晚上返回市區自煮或補吃市區清單", note: "" }
+    ]
+  },
+  {
+    day: 13, date: "10/13", wk: "三", region: "雷克亞維克市區（室內備案友善）",
+    title: "Perlan 珍珠樓＋熔岩秀＋伴手禮採買",
+    depart: "09:30 輕鬆出發",
+    drive: "市區短程移動約 15 km 內",
+    lodging: { name: "雷克亞維克市區 Airbnb（續住第 2 晚）", status: "pending", note: "把主要伴手禮採買與退稅單整理於今晚完成，減輕明日還車壓力。", mapQ: "Reykjavik City Center" },
+    warnLevel: "info",
+    warnText: "Perlan 珍珠樓與熔岩秀皆為室內行程，非常適合作為秋季風雨備案！兩者票價、場次及 7 歲兒童對熔岩秀聲光熱浪之適應度待官方網站複核。",
+    spots: [
+      { name: "Perlan 博物館（虛擬實境體驗＆冰洞）", note: "另有 360 度觀景台與餐廳（門票待官網複核）。", mapQ: "Perlan Reykjavik" },
+      { name: "熔岩秀 Lava Show（Klook）", note: "近距離觀賞真實熔岩流動，建議提前預約。", mapQ: "Lava Show Reykjavik", extUrl: "https://www.klook.com/zh-TW/activity/105418-lava-show-ticket-reykjavik/", extLabel: "Klook 連結" },
+      { name: "市區逛街補伴手禮", note: "記得索取 Tax Free 退稅單並確認海關蓋章條件。", mapQ: "Laugavegur Shopping Street Reykjavik" }
+    ],
+    foods: [{ name: "補齊 10/3–10/4 未吃到的市區餐廳清單", note: "羊肉熱狗 / 龍蝦湯 / 麵包碗湯 / 肉桂捲 / Íslenski Barinn" }]
+  },
+  {
+    day: 14, date: "10/14", wk: "四", region: "溫泉 → 市區 → Costco → 機場",
+    title: "新開溫泉＋雨備博物館＋Costco 加油＋還車【已定案住宿】",
+    depart: "建議 09:00 出發（預留充足還車緩衝）",
+    drive: "約 65–95 km / 約 1.5 小時（依溫泉確切位置與市區距離而定）",
+    lodging: { name: "Aurora Hotel（機場對面）【已定案】", status: "locked", note: "步行 3–5 分鐘即達 KEF 航廈！請複核訂房連結參數是否含 7 歲兒童共 7 人無誤。", mapQ: "Aurora Hotel at Reykjavik Keflavik Airport Terminal" },
+    warnLevel: "danger",
+    warnText: "⚠️ 還車壓線風險！已確認 Reykjaböð Hot Springs 為新開溫泉（確切營業時間與預約待官網複核）。建議「上午完成國家博物館／最後採買與溫泉」，15:00 前往 Costco 加滿油，17:00 完成機場還車再入住 Aurora Hotel！",
+    spots: [
+      { name: "Reykjaböð Hot Springs（新開溫泉）", note: "行前務必在 Google Maps 標定正確地址與預約場次（待官方網站複核）。", mapQ: "Reykjaböð Hot Springs Iceland" },
+      { name: "冰島國家博物館（雨天備案）", note: "了解維京歷史（開放時間待官網複核）。", mapQ: "National Museum of Iceland" },
+      { name: "市區最後補伴手禮", note: "建議前一天 10/13 先買齊主力。", mapQ: "Reykjavik City Center" },
+      { name: "Costco 加油（還車前加滿油）", note: "留好最後一張加油收據以備還車核對。", mapQ: "Costco Wholesale Garðabær" },
+      { name: "KEF 機場還車", note: "檢查車內無遺漏物品、拍攝還車油表與車身紀錄。", mapQ: "Keflavik Airport Car Rental Return" }
+    ],
+    foods: [{ name: "同前兩天沒吃到就補吃 / 機場周邊簡餐", note: "晚上打包所有行李與整理退稅物品" }]
+  },
+  {
+    day: 15, date: "10/15", wk: "五", region: "冰島 → 瑞典 → 杜拜",
+    title: "清晨搭機返程（07:30 起飛）",
+    depart: "04:30 步行前往 KEF 航廈（起飛前 3 小時）",
+    drive: "Aurora Hotel 步行至航廈約 3–5 分鐘",
+    lodging: { name: "轉機夜宿（00:10+1 抵達杜拜）", status: "flight", note: "冰島 07:30 → 瑞典(T5) 12:45（轉機 2h50m，約 15:35 起飛待向航空複核）→ 杜拜(T3) 00:10+1。", mapQ: "Keflavik International Airport" },
+    warnLevel: "info",
+    warnText: "早上 04:30 步行去航廈若遇 10 月強風大雨，請勿把防水外套全收進託運行李！預留時間辦理 7 人託運與機場 Tax Free 退稅。",
+    spots: [
+      { name: "凱夫拉維克國際機場 KEF（辦理退稅與登機）", note: "07:30 起飛前往斯德哥爾摩阿蘭達機場 (T5)。", mapQ: "Keflavik International Airport" }
+    ],
+    foods: [{ name: "機場早餐 / 機上餐食", note: "" }]
+  },
+  {
+    day: 16, date: "10/16", wk: "六", region: "杜拜 → 桃園",
+    title: "杜拜轉機返抵台灣（16:15 抵桃園）",
+    depart: "03:45 杜拜(T3)起飛",
+    drive: "杜拜(T3) 轉機 3h35m → 03:45 起飛 → 16:15 抵達桃園(T2)",
+    lodging: { name: "溫暖的家 🇹🇼", status: "flight", note: "返台後可開啟優化版 Excel 的「費用與分攤總表」一鍵結算 7 人公費！", mapQ: "Taiwan Taoyuan International Airport Terminal 2" },
+    warnLevel: "info",
+    warnText: "恭喜完成 15 天冰島環島之旅！記得整理大家的刷卡帳單匯率，填入 Excel 分攤表。",
+    spots: [
+      { name: "桃園國際機場 第二航廈 (T2)", note: "16:15 平安返台。", mapQ: "Taiwan Taoyuan International Airport Terminal 2" }
+    ],
+    foods: [{ name: "機上餐食", note: "" }]
+  }
+];
+
+const LODGINGS = [
+  { date: "10/2(六) · 1晚", area: "機場附近", name: "Garður Apartments", total: "11,240", perPerson: "1,606", status: "待確認", locked: false, warn: true,
+    cfg: "有小屋可住 6 人，小孩免費（官網價）",
+    ask: "⚠️ 原連結為 2026/12/20 且僅 2 人，需改 2027/10/02 (7人) 重查；確認 7 歲兒童免費與 20:00 後自助入住。",
+    url: "https://wubook.net/wbkd/wbk/?lcode=1616667083&dfrom=20/12/2026&nights=1&lang=zh&onlyrooms&origin=4ecadd502b4eecea08aba6b3ef74dc72&google_pos=GlobalAdv&currency=TWD&occupancies=2&pcurrency=EUR&google_site=mapresults&google_bot=false&bookingSource=GoogleCPC" },
+  { date: "10/2(六) · 1晚", area: "機場附近", name: "Airbnb (Sunna Dís?)", total: "21,252", perPerson: "3,036", status: "待確認", locked: false, warn: false,
+    cfg: "四間臥室可住 8 人",
+    ask: "確認是否對應簡易版 Sunna Dís 房源；確認夜間自助入住與 9 人座車位。",
+    url: "https://www.airbnb.com.tw/rooms/1326757501479235193?adults=6&children=1&infants=0&pets=0&wishlist_item_id=11007173667108&check_in=2027-10-02&check_out=2027-10-03&source_impression_id=p3_1797229093_P307l7q1uxarNsB3&previous_page_section_name=1000" },
+  { date: "10/3(日)-10/5(二) · 2晚", area: "雷克亞維克", name: "Airbnb（新房源）", total: "29,029", perPerson: "2,074", status: "待確認", locked: false, warn: false,
+    cfg: "新房源、資訊少、市中心稍微吵雜",
+    ask: "已修正退房星期為(二)。新房源評價少，確認衛浴數、廚房與 9 人座停車資訊；確認是否為 Arnar Gunnar。",
+    url: "https://www.airbnb.com.tw/rooms/1839202652056944214?adults=6&children=1&infants=0&pets=0&wishlist_item_id=11007173697177&check_in=2027-10-03&check_out=2027-10-05&source_impression_id=p3_1797229093_P3YD-S5zbSROBtxl&previous_page_section_name=1000" },
+  { date: "10/3(日)-10/5(二) · 2晚", area: "雷克亞維克", name: "Airbnb（三間大雙床）", total: "29,667", perPerson: "2,119", status: "待確認", locked: false, warn: false,
+    cfg: "三間大雙床（1 位與呱和小妞同床，男生同睡），地點優但市中心稍吵",
+    ask: "已修正退房星期為(二)。確認大雙床尺寸是否足夠、衛浴數與 9 人座停車位。",
+    url: "https://www.airbnb.com.tw/rooms/15422470?adults=6&children=1&infants=0&pets=0&wishlist_item_id=11007173656274&check_in=2027-10-03&check_out=2027-10-05&source_impression_id=p3_1797229093_P3vxC60GTklh5DMv&previous_page_section_name=1000&scroll_to_review=1826795951885843337&review_page_entrypoint=show_more" },
+  { date: "10/5(二) · 1晚", area: "黃金圈附近", name: "Loa's Nest", total: "19,087", perPerson: "2,727", status: "待確認", locked: false, warn: false,
+    cfg: "1 三人房 (6,871) + 2 雙人房 (12,216)",
+    ask: "已修正星期為(二)。確認有無共用廚房可自煮、7 歲兒童入住三人房規則。",
+    url: "https://www.booking.com/hotel/is/a1-guesthouse.zh-tw.html?checkin=2027-10-05&checkout=2027-10-06&group_adults=6&group_children=1&age=7" },
+  { date: "10/6(三) · 1晚", area: "VIK 小鎮", name: "Guesthouse Carina 卡瑞納", total: "14,573", perPerson: "2,082", status: "待確認", locked: false, warn: true,
+    cfg: "1 三人房 (5,920) + 1 四人房四單床 (8,653)",
+    ask: "⚠️ 高優先複核！原連結日期誤為 2027-04-06（4月價），需重查 10/6 實價與房況；確認廚房設備。",
+    url: "https://www.booking.com/hotel/is/guesthouse-carina.zh-tw.html?checkin=2027-10-06&checkout=2027-10-07&group_adults=6&group_children=1&age=7" },
+  { date: "10/7(四) · 1晚", area: "Egilsstaðir 周邊", name: "Hotel 1001 Nott", total: "30,597", perPerson: "4,371", status: "待確認", locked: false, warn: false,
+    cfg: "3 雙人房（1 位與呱和小妞睡，男生 2 位睡），早餐評價好",
+    ask: "已修正星期為(四)。需問 7 歲兒童可否不佔床入住、加床及早餐費；無廚房需外食。",
+    url: "https://www.booking.com/hotel/is/1001-nott.zh-tw.html?checkin=2027-10-07&checkout=2027-10-08&group_adults=6&group_children=1&age=7" },
+  { date: "10/7(四) · 1晚", area: "Egilsstaðir 周邊", name: "Hotel Stuðlagil", total: "25,942", perPerson: "3,706", status: "待確認", locked: false, warn: true,
+    cfg: "1 三人房 (9,870) + 2 雙人房 (16,072)；距 Egilsstaðir 40 分且隔天走回頭路",
+    ask: "動線不順（隔天往白日夢需繞 1 小時+），且原連結僅設 2 大人，需重查 7 人價。",
+    url: "https://property.godo.is/booking.php?propid=186862&checkin=2027-10-07&checkout=2027-10-08&numadult=2&numchild=0&lang=zh" },
+  { date: "10/7(四) · 1晚", area: "白日夢小鎮", name: "Bankinn - Hotel by Aldan", total: "21,126", perPerson: "3,018", status: "待確認", locked: false, warn: false,
+    cfg: "山富旅遊：1 三人房 (10,175) + 1 四人房 (10,951)",
+    ask: "原連結僅查 2 人，確認 7 人總價與兒童佔床規定；傍晚需走 93 號山路。",
+    url: "https://www.travel4u.com.tw/hotel/detail/v2/2740106/?checkin_date=2027-10-07&checkout_date=2027-10-08&guests=2" },
+  { date: "10/7(四) · 1晚", area: "白日夢小鎮", name: "Snæfell - Hotel by Aldan", total: "22,381 / 15,314", perPerson: "3,197 / 2,188", status: "待確認", locked: false, warn: false,
+    cfg: "雙房 (9,996+12,385=22,381) 或 6 人家庭房 (15,314)",
+    ask: "若訂 6 人家庭房務必確認 7 歲小孩可否第 7 位入住；評估傍晚 93 號山路路況。",
+    url: "https://www.booking.com/hotel/is/hotel-snaefell.zh-tw.html?checkin=2027-10-07&checkout=2027-10-08&group_adults=6&group_children=1&age=7" },
+  { date: "10/8(五) · 1晚", area: "米湖周邊", name: "Airbnb (Olga Marta?)", total: "21,689", perPerson: "3,098", status: "待確認", locked: false, warn: false,
+    cfg: "4 臥室可完美分配 7 人",
+    ask: "已修正星期為(五)。確認是否對應 Olga Marta 房源、衛浴與廚房設備。",
+    url: "https://www.airbnb.com.tw/rooms/625954264810616426?adults=6&check_in=2027-10-08&children=1&check_out=2027-10-09" },
+  { date: "10/8(五) · 1晚", area: "米湖周邊", name: "Vallakot Farm Guesthouse", total: "13,930", perPerson: "1,990", status: "待確認", locked: false, warn: true,
+    cfg: "三臥室小屋（2 加大雙人床＋1 上下舖）",
+    ask: "⚠️ 高優先複核！原連結日期誤為 2027-01-10 且僅 2 人，13,930 非 10 月 7 人價；問兒童不佔位與上下舖安全。",
+    url: "https://www.booking.com/hotel/is/vallakot-farm-guesthouse.zh-tw.html?checkin=2027-10-08&checkout=2027-10-09&group_adults=6&group_children=1&age=7" },
+  { date: "10/9(六)-10/11(一) · 2晚", area: "Akureyri", name: "Airbnb（7 人規格）", total: "27,135", perPerson: "1,938", status: "待確認", locked: false, warn: false,
+    cfg: "市區二樓，房間符合 7 人需求、位置佳",
+    ask: "已修正日期星期與拼字(Akureyri)。確認有無電梯(搬7件行李)、洗衣機與車位。",
+    url: "https://www.airbnb.com.tw/rooms/1165797135471247556?adults=6&check_in=2027-10-09&check_out=2027-10-11&children=1" },
+  { date: "10/9(六)-10/11(一) · 2晚", area: "Akureyri", name: "Airbnb（三臥室）", total: "33,874", perPerson: "2,420", status: "待確認", locked: false, warn: false,
+    cfg: "市區三臥室，男生需同睡、位置佳",
+    ask: "已修正日期星期與拼字(Akureyri)。確認床型分配、衛浴、洗衣機與車位。",
+    url: "https://www.airbnb.com.tw/rooms/45414904?adults=6&check_in=2027-10-09&check_out=2027-10-11&children=1" },
+  { date: "10/11(一) · 1晚", area: "斯奈山半島周邊", name: "Stóra-Ásgeirsá", total: "14,948", perPerson: "2,135", status: "已定案", locked: true, warn: false,
+    cfg: "含騎馬體驗；1 兩臥室公寓 (5人, 8,969) + 1 雙人房 (5,979)",
+    ask: "已修正星期為(一)。向民宿確認騎馬場次時間與 7 歲兒童騎乘規定。",
+    url: "https://www.booking.com/hotel/is/stora-asgeirsa.zh-tw.html?checkin=2027-10-11&checkout=2027-10-12&group_adults=6&group_children=1&age=7" },
+  { date: "10/12(二)-10/14(四) · 2晚", area: "雷克亞維克", name: "Airbnb（四房兩衛）", total: "34,801", perPerson: "2,486", status: "待確認", locked: false, warn: false,
+    cfg: "四間臥室兩間衛浴（也可參 10/3 房源）",
+    ask: "已修正日期星期為(二)-(四)。確認 9 人座車位與退房前整理行李動線。",
+    url: "https://www.airbnb.com.tw/rooms/46100375?adults=6&check_in=2027-10-12&check_out=2027-10-14&children=1" },
+  { date: "10/14(四) · 1晚", area: "機場對面", name: "Aurora Hotel", total: "未填寫", perPerson: "待填入", status: "已定案", locked: true, warn: false,
+    cfg: "KEF 航廈對面步行可達（原表未列總價）",
+    ask: "已修正星期為(四)。⚠️ 請複核原訂房連結人數參數(3+2+1=6人)，確保訂單含7歲兒童為7人無誤。",
+    url: "https://direct-book.com/properties/AuroraHoteldirect?locale=zh-TW&checkInDate=2027-10-14&checkOutDate=2027-10-15" }
+];
+
+const PACK_ITEMS = [
+  "護照（效期 6 個月以上）＆ 國際駕照（正本＋台灣駕照正本）",
+  "已開通「海外預借現金密碼 PIN 碼」之信用卡（主刷手必確認）",
+  "台灣 Costco 會員卡（10/3、10/14 加油與採買使用）",
+  "牙刷、牙膏（冰島民宿通常不提供）",
+  "泳衣（藍湖、米湖溫泉、Reykjaböð Hot Springs 必備）",
+  "吹風機（或確認各房源有無提供）、雙孔圓腳歐規轉接頭、延長線",
+  "保溫袋（裝生鮮採買與車上食物）、室內拖鞋",
+  "少許美金（備用換匯）",
+  "防風防水外套、保暖中層、防滑鞋（10 月瀑布濕滑與海風強）",
+  "暈船藥（10/9 賞鯨必備）、個人常備藥與 7 歲兒童衣物備品"
+];
+
+let currentDay = 1;
+let lodgingFilter = "all";
+
+function renderDayStrip() {
+  const el = document.getElementById("dayStrip");
+  el.innerHTML = DAYS.map(d => {
+    const cls = ["day-chip", d.day === currentDay ? "active" : "", d.warnLevel === "danger" ? "has-warn" : ""].join(" ");
+    return `<button class="${cls}" onclick="selectDay(${d.day})">
+      <div class="d-num">D${d.day}</div>
+      <div class="d-date">${d.date}(${d.wk})</div>
+    </button>`;
+  }).join("");
+  const activeBtn = el.querySelector(".day-chip.active");
+  if (activeBtn) activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+}
+
+function selectDay(dayNum) {
+  currentDay = dayNum;
+  renderDayStrip();
+  renderDayCard();
+}
+
+function renderDayCard() {
+  const d = DAYS.find(x => x.day === currentDay);
+  const stPill = d.lodging.status === "locked"
+    ? `<span class="status-pill st-locked">✅ 已定案</span>`
+    : d.lodging.status === "pending"
+      ? `<span class="status-pill st-pending">⏳ 待確認</span>`
+      : `<span class="status-pill" style="background:#e2e8f0;color:#334155;">✈️ 交通/返家</span>`;
+
+  const alertCls = d.warnLevel === "danger" ? "alert-danger" : (d.warnLevel === "warn" ? "alert-warn" : "alert-info");
+
+  const spotsHtml = d.spots.map(s => `
+    <div class="spot-item">
+      <div>
+        <div class="spot-name">${s.name}</div>
+        ${s.note ? `<div class="spot-note">${s.note}</div>` : ""}
+      </div>
+      <div class="spot-actions">
+        <a class="map-btn" href="${gmap(s.mapQ)}" target="_blank" rel="noopener">📍 導航</a>
+        ${s.extUrl ? `<a class="ext-btn" href="${s.extUrl}" target="_blank" rel="noopener">🎫 ${s.extLabel}</a>` : ""}
+      </div>
+    </div>
+  `).join("");
+
+  const foodsHtml = d.foods.map(f => `
+    <div class="spot-item">
+      <div>
+        <div class="spot-name">${f.name}</div>
+        ${f.note ? `<div class="spot-note">${f.note}</div>` : ""}
+      </div>
+      <div class="spot-actions">
+        ${f.mapQ ? `<a class="map-btn" href="${gmap(f.mapQ)}" target="_blank" rel="noopener">📍 導航</a>` : ""}
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("dayContent").innerHTML = `
+    <div class="card">
+      <div class="hero-head">
+        <div>
+          <span class="day-badge">Day ${d.day} · ${d.date}(${d.wk}) · ${d.region}</span>
+          <h2 class="hero-title">${d.title}</h2>
+        </div>
+        <div class="nav-arrows">
+          <button class="icon-btn" ${d.day === 1 ? "disabled" : ""} onclick="selectDay(${d.day - 1})">‹</button>
+          <button class="icon-btn" ${d.day === 16 ? "disabled" : ""} onclick="selectDay(${d.day + 1})">›</button>
+        </div>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">⏰ 建議出發時間</div>
+          <div class="meta-val">${d.depart}</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">🚐 預估車程與公里數</div>
+          <div class="meta-val">${d.drive}</div>
+        </div>
+      </div>
+      <div class="alert-box ${alertCls}">
+        <b>🌦️ 天氣路況提醒（每 2–3 小時檢查）：</b>${d.warnText}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="sec-title">📍 今日景點與活動（點擊一鍵開 Google Maps）</h3>
+      <div class="spot-list">${spotsHtml}</div>
+    </div>
+
+    <div class="card">
+      <h3 class="sec-title">🍽️ 餐廳推薦與伙食規劃 <span class="status-pill st-food">搭配至少一餐外食＋自煮</span></h3>
+      <div class="spot-list">${foodsHtml}</div>
+    </div>
+
+    <div class="card">
+      <h3 class="sec-title">🛏️ 當日住宿 ${stPill}</h3>
+      <div class="spot-item">
+        <div>
+          <div class="spot-name">${d.lodging.name}</div>
+          <div class="spot-note">${d.lodging.note}</div>
+        </div>
+        <div class="spot-actions">
+          <a class="map-btn" href="${gmap(d.lodging.mapQ)}" target="_blank" rel="noopener">📍 導航</a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderLodgingList() {
+  const list = LODGINGS.filter(l => {
+    if (lodgingFilter === "locked") return l.locked;
+    if (lodgingFilter === "pending") return !l.locked;
+    return true;
+  });
+  document.getElementById("lodgingList").innerHTML = list.map(l => {
+    const cls = ["lodging-card", l.locked ? "locked" : "", l.warn ? "warn" : ""].join(" ");
+    const pill = l.locked
+      ? `<span class="status-pill st-locked">✅ 已定案</span>`
+      : `<span class="status-pill st-pending">⏳ 待確認</span>`;
+    return `<div class="${cls}">
+      <div class="lodging-top">
+        <div>
+          <div style="font-size:0.78rem;color:var(--muted);font-weight:700;">${l.date} · ${l.area}</div>
+          <div style="font-size:1rem;font-weight:800;color:var(--primary);">${l.name}</div>
+        </div>
+        ${pill}
+      </div>
+      <div class="price-row">
+        <span>總價：NT$ ${l.total}</span>
+        <span>每人每晚均價（7人）：NT$ ${l.perPerson}</span>
+      </div>
+      <div style="font-size:0.83rem;margin-bottom:4px;"><b>房型：</b>${l.cfg}</div>
+      <div style="font-size:0.81rem;color:${l.warn ? "var(--warn-text)" : "var(--muted)"};margin-bottom:8px;"><b>待確認：</b>${l.ask}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="map-btn" href="${l.url}" target="_blank" rel="noopener">🔗 檢視訂房頁</a>
+        <a class="map-btn" href="${gmap(l.name + ' Iceland')}" target="_blank" rel="noopener">📍 Google Maps</a>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderPackingList() {
+  const saved = JSON.parse(localStorage.getItem("iceland2027_pack") || "{}");
+  document.getElementById("packingList").innerHTML = PACK_ITEMS.map((item, idx) => {
+    const checked = !!saved[idx];
+    return `<label class="check-item ${checked ? "done" : ""}">
+      <input type="checkbox" ${checked ? "checked" : ""} onchange="togglePack(${idx}, this.checked)">
+      <span>${item}</span>
+    </label>`;
+  }).join("");
+}
+
+window.togglePack = function(idx, isChecked) {
+  const saved = JSON.parse(localStorage.getItem("iceland2027_pack") || "{}");
+  saved[idx] = isChecked;
+  localStorage.setItem("iceland2027_pack", JSON.stringify(saved));
+  renderPackingList();
+};
+
+document.getElementById("resetPackBtn").addEventListener("click", () => {
+  localStorage.removeItem("iceland2027_pack");
+  renderPackingList();
+});
+
+function switchTab(tabName) {
+  ["itinerary","lodging","cards","safety"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+  });
+  document.querySelectorAll("[data-tab]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tabName);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("[data-tab]").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+document.querySelectorAll("[data-lfilter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    lodgingFilter = btn.dataset.lfilter;
+    document.querySelectorAll("[data-lfilter]").forEach(b => b.classList.toggle("active", b === btn));
+    renderLodgingList();
+  });
+});
+
+renderDayStrip();
+renderDayCard();
+renderLodgingList();
+renderPackingList();
+</script>
+</body>
+</html>
